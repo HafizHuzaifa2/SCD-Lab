@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Results & marks{% endblock %}
+{% block page_title %}Results & marks{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">ACADEMIC PERFORMANCE</span><h1>Results & assessment marks</h1><p class="muted">Sample assessment records from the local demo database.</p></div>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">MARKS REGISTER</span><h2>Assessment results</h2></div>{% if current_user.role == 'student' %}<a class="button secondary" href="{{ url_for('transcript') }}">View transcript</a>{% endif %}</div>
+{% if rows %}<div class="table-wrap"><table><thead><tr>{% if current_user.role != 'student' %}<th>Student</th>{% endif %}<th>Course</th><th>Assessment</th><th>Category</th><th>Score</th><th>Weight</th></tr></thead><tbody>{% for r in rows %}<tr>{% if current_user.role != 'student' %}<td><strong>{{ r.full_name }}</strong><small class="table-sub">{{ r.student_no }}</small></td>{% endif %}<td><strong>{{ r.code }}</strong><small class="table-sub">{{ r.title }}</small></td><td>{{ r.assessment }}</td><td><span class="status-pill">{{ r.category|title }}</span></td><td><strong>{{ '%.1f'|format(r.marks_obtained) }}</strong> / {{ '%.0f'|format(r.max_marks) }}</td><td>{{ '%.0f'|format(r.weight) }}%</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty-state">No results available.</p>{% endif %}</section>
+{% endblock %}

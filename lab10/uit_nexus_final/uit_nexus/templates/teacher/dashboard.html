@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Teacher workspace{% endblock %}
+{% block page_title %}Teacher workspace{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">FACULTY WORKSPACE</span><h1>Hello, {{ current_user.full_name.split(' ')[0] }} <span class="wave">✦</span></h1><p class="muted">Your classes, attendance, and assessments — all in one place.</p></div><a class="button primary" href="{{ url_for('attendance') }}">Attendance records →</a></div>
+{% if next_class %}<section class="next-class-card teacher-next"><div class="next-class-icon">◷</div><div class="next-class-copy"><span class="next-class-label">UP NEXT ON YOUR TIMETABLE</span><strong>{{ next_class.title }} <span>· {{ next_class.code }}</span></strong><small>{{ next_class.date_label }} · {{ next_class.time_label }} · {{ next_class.room }} · {{ next_class.starts_in_label }}</small></div><div class="next-class-when"><span>{{ next_class.time_label }}</span><small>{{ next_class.day_name }}</small></div></section>{% endif %}
+<div class="stats-grid three">
+  <article class="stat-card"><div class="stat-top"><span>Assigned courses</span><span class="stat-icon purple">▦</span></div><div class="stat-value">{{ courses|length }}</div><div class="stat-foot"><span>Active teaching load</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Scheduled sessions</span><span class="stat-icon cyan">◷</span></div><div class="stat-value">{{ sessions|length }}</div><div class="stat-foot"><span>Across your timetable</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Teams connection</span><span class="stat-icon amber">↗</span></div><div class="stat-value compact">Demo mode</div><div class="stat-foot"><span>Sample imports only</span></div></article>
+</div>
+<div class="content-grid">
+  <section class="panel"><div class="panel-head"><div><span class="eyebrow">TEACHING LOAD</span><h2>Your courses</h2></div></div>
+  {% for c in courses %}<div class="course-row"><div class="course-code">{{ c.code }}</div><div class="course-info"><strong>{{ c.title }}</strong><small>{{ c.credits }} credits · Capacity {{ c.capacity }}</small></div><a class="text-link" href="{{ url_for('results') }}">Marks ↗</a></div>{% else %}<p class="empty-state">No courses assigned.</p>{% endfor %}
+  </section>
+  <section class="panel"><div class="panel-head"><div><span class="eyebrow">CLASS SCHEDULE</span><h2>Start roll call</h2></div></div>
+  {% for s in sessions %}<div class="schedule-item"><div class="date-chip"><strong>{{ s.day_name[:3] }}</strong><small>{{ s.start_time }}</small></div><div class="schedule-main"><strong>{{ s.title }}</strong><span>{{ s.code }} · {{ s.room }}</span></div><form method="post" action="{{ url_for('start_attendance', session_id=s.id) }}"><button class="button small-button secondary" type="submit">Take attendance</button></form></div>{% else %}<p class="empty-state">No scheduled classes.</p>{% endfor %}
+  </section>
+</div>
+<section class="panel top-gap"><div class="panel-head"><div><span class="eyebrow">ASSESSMENT WORKFLOW</span><h2>Marks & assessment tools</h2></div><span class="demo-pill"><i></i> Simulated data</span></div><div class="feature-strip"><div><span class="stat-icon purple">▥</span><strong>Marks register</strong><p>Review sample quiz, assignment and exam marks.</p><a href="{{ url_for('results') }}" class="text-link">Open marks ↗</a></div><div><span class="stat-icon cyan">↗</span><strong>Teams import</strong><p>Microsoft Teams connection is not enabled in this demo.</p><button class="button secondary small-button" type="button" onclick="showDemoNotice()">Preview integration status</button></div></div></section>
+{% endblock %}

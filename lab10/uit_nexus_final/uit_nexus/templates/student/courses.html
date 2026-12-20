@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My courses{% endblock %}
+{% block page_title %}My courses{% endblock %}
+{% block content %}
+<div class="welcome-row course-welcome">
+  <div><span class="eyebrow">ACADEMIC CATALOGUE</span><h1>Courses & enrollment</h1><p class="muted">Review your current courses and explore the active demo catalogue.</p></div>
+  <span class="demo-pill"><i></i> Demo catalogue</span>
+</div>
+{% set enrolled_count = available|selectattr('is_enrolled')|list|length %}
+<div class="stats-grid three course-stats">
+  <article class="stat-card"><div class="stat-top"><span>Available courses</span><span class="stat-icon cyan">▦</span></div><div class="stat-value">{{ available|length }}</div><div class="stat-foot"><span>Active in catalogue</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Your enrollment</span><span class="stat-icon purple">✓</span></div><div class="stat-value">{{ enrolled_count }}</div><div class="stat-foot"><span>Currently enrolled</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Credit hours</span><span class="stat-icon amber">◷</span></div><div class="stat-value">{{ available|selectattr('is_enrolled')|map(attribute='credits')|sum }}</div><div class="stat-foot"><span>Across enrolled courses</span></div></article>
+</div>
+<section class="panel course-catalogue">
+  <div class="panel-head"><div><span class="eyebrow">COURSE LIST</span><h2>Active course catalogue</h2></div><span class="muted small-copy">Use the action on each course to update your demo enrollment.</span></div>
+  {% if available %}
+  <div class="course-catalogue-list">
+    {% for c in available %}
+    <article class="catalogue-card">
+      <div class="catalogue-code">{{ c.code }}</div>
+      <div class="catalogue-details"><h3>{{ c.title }}</h3><div class="catalogue-meta"><span>{{ c.credits }} credit hours</span><span>Capacity: {{ c.capacity }}</span></div><p>{% if c.is_enrolled %}This course is part of your current enrollment.{% else %}This course is available to add to your demo enrollment.{% endif %}</p></div>
+      <div class="catalogue-action">
+        {% if c.is_enrolled %}
+          <span class="status-pill green-pill">Enrolled</span>
+          <form method="post" action="{{ url_for('drop_course', course_id=c.id) }}" onsubmit="return confirm('Drop this course from your demo enrollment?');"><button class="button secondary small-button" type="submit">Drop course</button></form>
+        {% else %}
+          <span class="status-pill">Available</span>
+          <form method="post" action="{{ url_for('enroll_course', course_id=c.id) }}"><button class="button primary small-button" type="submit">Enroll now <span>→</span></button></form>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}<p class="empty-state">No active courses are available right now.</p>{% endif %}
+</section>
+<p class="course-disclaimer">This is a demonstration portal. Enrollment changes affect only the local demo database, not official UIT University records.</p>
+{% endblock %}

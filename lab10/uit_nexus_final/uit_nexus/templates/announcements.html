@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block page_title %}Announcements{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">CAMPUS UPDATES</span><h1>Announcements</h1><p class="muted">Important messages and updates for your role.</p></div>
+<div class="announcement-page-list">{% for a in rows %}<article class="panel announcement-large"><span class="announcement-dot"></span><div><div class="panel-head"><h2>{{ a.title }}</h2><span class="status-pill">{{ a.audience|title }}</span></div><p>{{ a.body }}</p><small class="muted">{{ a.created_at }}</small></div></article>{% else %}<section class="panel"><p class="empty-state">No announcements yet.</p></section>{% endfor %}</div>
+{% endblock %}

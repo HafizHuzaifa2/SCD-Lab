@@ -1,0 +1,6 @@
+[tool.pylint.main]
+py-version = "3.10"
+ignore = [".venv", "__pycache__"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

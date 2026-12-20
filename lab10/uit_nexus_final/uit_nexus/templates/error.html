@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ code }}{% endblock %}
+{% block page_title %}Access notice{% endblock %}
+{% block content %}
+<section class="panel error-panel"><span class="error-code">{{ code }}</span><h1>Something got in the way</h1><p class="muted">{{ message }}</p><a class="button primary" href="{{ url_for('dashboard') }}">Back to dashboard →</a></section>
+{% endblock %}

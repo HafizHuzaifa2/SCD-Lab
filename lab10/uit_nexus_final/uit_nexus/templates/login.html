@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="auth-grid">
+  <section class="auth-visual">
+    <a class="brand auth-brand" href="{{ url_for('login') }}"><span class="brand-mark">U</span><span><strong>UIT Nexus</strong><small>University Portal</small></span></a>
+    <div class="visual-copy"><span class="overline">YOUR CAMPUS, CONNECTED</span><h1>Your campus.<br><em>One connected view.</em></h1><p>Your classes, results, attendance and campus updates — together in one clear, secure space.</p>
+      <div class="visual-stats"><div><strong>01</strong><span>One connected<br>experience</span></div><div><strong>360°</strong><span>Your academic<br>overview</span></div></div>
+    </div>
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="visual-footer">DESIGNED FOR THE NEXT GENERATION</div>
+  </section>
+  <section class="auth-panel"><div class="auth-form-wrap">
+    <span class="eyebrow">WELCOME BACK</span><h2>Sign in to your portal</h2><p class="muted">Enter your account details to continue.</p>
+    <form method="post" class="form-stack">
+      <label>Email address<input type="email" name="email" placeholder="you@uitnexus.demo" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+      <div class="form-between"><label class="check-label"><input type="checkbox" name="remember" disabled> <span>Remember me</span></label><span class="muted tiny">Demo sign-in</span></div>
+      <button class="button primary full" type="submit">Sign in <span>→</span></button>
+    </form>
+    <div class="auth-separator"><span>DEMO ACCOUNTS</span></div>
+    <div class="demo-accounts">
+      <button type="button" class="demo-account" data-email="student@uitnexus.demo" data-password="Student@123"><span class="role-icon">S</span><span><strong>Student</strong><small>Explore the student view</small></span><b>↗</b></button>
+      <button type="button" class="demo-account" data-email="teacher@uitnexus.demo" data-password="Teacher@123"><span class="role-icon violet">T</span><span><strong>Teacher</strong><small>Manage classes & attendance</small></span><b>↗</b></button>
+      <button type="button" class="demo-account" data-email="admin@uitnexus.demo" data-password="Admin@123"><span class="role-icon amber">A</span><span><strong>Administrator</strong><small>Configure the demo portal</small></span><b>↗</b></button>
+    </div>
+    <p class="auth-bottom">New to the demo? <a href="{{ url_for('register') }}">Create a student account</a></p>
+    <p class="tiny muted security-note">This is a local prototype and is not connected to UIT's official student records.</p>
+  </div></section>
+</div>
+{% endblock %}

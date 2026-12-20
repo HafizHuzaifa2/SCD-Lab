@@ -1,0 +1,1 @@
+These are prepared code-view evidence images for the exact source files. They are not screenshots captured from a live VS Code session. Open the project in VS Code to take authentic tool-output screenshots.

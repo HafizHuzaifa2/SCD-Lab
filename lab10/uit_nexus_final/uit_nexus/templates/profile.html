@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block page_title %}My profile{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">ACCOUNT DETAILS</span><h1>My profile</h1><p class="muted">Your identity and role within the demo portal.</p></div>
+<section class="panel profile-panel"><div class="profile-hero"><div class="avatar xl">{{ current_user.full_name[:1]|upper }}</div><div><h2>{{ current_user.full_name }}</h2><p class="muted">{{ current_user.email }}</p><span class="status-pill">{{ current_user.role|title }}</span></div></div>
+<div class="profile-fields"><div><small>Full name</small><strong>{{ current_user.full_name }}</strong></div><div><small>Email address</small><strong>{{ current_user.email }}</strong></div><div><small>Account role</small><strong>{{ current_user.role|title }}</strong></div>
+{% if current_user.role == 'student' and detail %}<div><small>Student number</small><strong>{{ detail.student_no }}</strong></div><div><small>Program</small><strong>{{ detail.program }}</strong></div><div><small>Semester</small><strong>{{ detail.semester }}</strong></div><div><small>Current CGPA</small><strong>{{ '%.2f'|format(detail.cgpa) }}</strong></div>{% elif current_user.role == 'teacher' and detail %}<div><small>Department</small><strong>{{ detail.department }}</strong></div>{% endif %}</div>
+<p class="tiny muted">Profile editing and official identity verification are not included in this initial demo stage.</p></section>
+{% endblock %}

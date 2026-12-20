@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Help & support{% endblock %}
+{% block page_title %}Help & support{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">WE'RE HERE TO HELP</span><h1>Help & support</h1><p class="muted">Create a support ticket in the local demo.</p></div>
+<div class="content-grid"><section class="panel"><div class="panel-head"><div><span class="eyebrow">NEW REQUEST</span><h2>Tell us what's up</h2></div></div><form method="post" class="form-stack"><label>Subject<input name="subject" maxlength="150" required placeholder="e.g. Timetable question"></label><label>Message<textarea name="message" rows="5" required maxlength="2000" placeholder="Describe the issue..."></textarea></label><button class="button primary" type="submit">Create ticket →</button></form></section><section class="panel"><div class="panel-head"><div><span class="eyebrow">YOUR REQUESTS</span><h2>Ticket history</h2></div></div>{% for t in tickets %}<div class="ticket-row"><div><strong>{{ t.subject }}</strong><small>{{ t.created_at }}</small></div><span class="status-pill">{{ t.status|title }}</span><p>{{ t.message }}</p></div>{% else %}<p class="empty-state">No support tickets created.</p>{% endfor %}</section></div>
+{% endblock %}

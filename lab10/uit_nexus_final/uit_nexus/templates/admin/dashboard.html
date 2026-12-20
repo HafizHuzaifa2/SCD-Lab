@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+{% block page_title %}Administration{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">SYSTEM CONTROL</span><h1>Administration <span class="wave">✦</span></h1><p class="muted">Manage demo policies and review the portal at a glance.</p></div><span class="demo-pill"><i></i> Local demo</span></div>
+<div class="stats-grid three">
+  <article class="stat-card"><div class="stat-top"><span>Students</span><span class="stat-icon purple">♙</span></div><div class="stat-value">{{ students_count }}</div><div class="stat-foot"><span>Sample records</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Teachers</span><span class="stat-icon cyan">♧</span></div><div class="stat-value">{{ teachers_count }}</div><div class="stat-foot"><span>Sample records</span></div></article>
+  <article class="stat-card"><div class="stat-top"><span>Courses</span><span class="stat-icon amber">▦</span></div><div class="stat-value">{{ courses_count }}</div><div class="stat-foot"><span>Course catalogue</span></div></article>
+</div>
+<div class="content-grid">
+  <section class="panel"><div class="panel-head"><div><span class="eyebrow">CONFIGURATION</span><h2>Academic & finance policies</h2></div></div>
+    <p class="muted small-copy">These values configure the demo only. Official university policy is not loaded.</p>
+    <div class="policy-list">{% for p in policies %}<form method="post" action="{{ url_for('update_policy') }}" class="policy-row"><div><strong>{{ p.policy_key.replace('_',' ')|title }}</strong><small>{{ p.description }}</small></div><input name="policy_value" value="{{ p.policy_value }}" aria-label="{{ p.policy_key }} value" required><input type="hidden" name="policy_key" value="{{ p.policy_key }}"><button class="button secondary small-button" type="submit">Save</button></form>{% endfor %}</div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><span class="eyebrow">CAMPUS UPDATES</span><h2>Announcements</h2></div><a class="text-link" href="{{ url_for('announcements') }}">View ↗</a></div>
+    <div class="announcement-list">{% for a in announcements %}<article class="announcement-item"><span class="announcement-dot"></span><div><strong>{{ a.title }}</strong><p>{{ a.body }}</p><small>{{ a.audience|title }} · {{ a.created_at }}</small></div></article>{% endfor %}</div>
+  </section>
+</div>
+<div class="alert-banner info top-gap"><span class="alert-symbol">i</span><div><strong>Prototype environment</strong><p>All counts, policies and academic records are local demo data. No official university system is connected.</p></div></div>
+{% endblock %}

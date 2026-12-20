@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block auth_content %}
+<div class="register-card">
+  <a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">U</span><span><strong>UIT Nexus</strong><small>University Portal</small></span></a>
+  <span class="eyebrow">STUDENT ACCESS</span><h1>Create your demo account</h1><p class="muted">Registration creates a student-only account in the local demo.</p>
+  <form method="post" class="form-stack">
+    <label>Full name<input name="full_name" required maxlength="100" placeholder="Your full name"></label>
+    <label>Email address<input type="email" name="email" required maxlength="150" placeholder="you@example.com"></label>
+    <label>Password<input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <label>Confirm password<input type="password" name="confirm_password" required minlength="8" autocomplete="new-password" placeholder="Repeat your password"></label>
+    <button class="button primary full" type="submit">Create account →</button>
+  </form>
+  <p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}

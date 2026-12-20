@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Timetable{% endblock %}
+{% block page_title %}Timetable{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">PLAN YOUR WEEK</span><h1>Class timetable</h1><p class="muted">A clear overview of your scheduled classes.</p></div>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">WEEKLY SCHEDULE</span><h2>Class sessions</h2></div><span class="demo-pill"><i></i> Sample schedule</span></div>
+{% if sessions %}<div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Room</th>{% if current_user.role == 'teacher' %}<th>Action</th>{% endif %}</tr></thead><tbody>{% for s in sessions %}<tr><td><strong>{{ s.day_name }}</strong></td><td>{{ s.start_time }} – {{ s.end_time }}</td><td><strong>{{ s.title }}</strong><small class="table-sub">{{ s.code }}</small></td><td>{{ s.room }}</td>{% if current_user.role == 'teacher' %}<td><form method="post" action="{{ url_for('start_attendance', session_id=s.id) }}"><button class="button secondary small-button">Roll call</button></form></td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty-state">No scheduled sessions found.</p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block page_title %}Attendance{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">CLASS PARTICIPATION</span><h1>Attendance records</h1><p class="muted">Review attendance history and recorded statuses.</p></div>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">ATTENDANCE REGISTER</span><h2>{{ 'Recent records' if current_user.role != 'student' else 'My attendance' }}</h2></div>{% if current_user.role == 'teacher' %}<a class="button secondary" href="{{ url_for('timetable') }}">Open class timetable</a>{% endif %}</div>
+{% if rows %}<div class="table-wrap"><table><thead><tr>{% if current_user.role != 'student' %}<th>Student</th>{% endif %}<th>Course</th><th>Date</th><th>Status</th></tr></thead><tbody>{% for r in rows %}<tr>{% if current_user.role != 'student' %}<td><strong>{{ r.full_name }}</strong><small class="table-sub">{{ r.student_no }}</small></td>{% endif %}<td><strong>{{ r.title if current_user.role == 'student' else r.code }}</strong>{% if current_user.role == 'student' %}<small class="table-sub">{{ r.code }}</small>{% endif %}</td><td>{{ r.class_date }}</td><td><span class="status-pill {{ 'green-pill' if r.status == 'present' else 'red-pill' if r.status == 'absent' else 'amber-pill' }}">{{ r.status|replace('_',' ')|title }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty-state">No attendance records have been saved yet. Teachers can start a roll call from their timetable.</p>{% endif %}</section>
+{% endblock %}

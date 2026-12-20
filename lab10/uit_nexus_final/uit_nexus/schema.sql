@@ -1,0 +1,2 @@
+-- Schema is initialized by app.py on first run.
+-- Run `python app.py` to create the SQLite database and seed sample data.

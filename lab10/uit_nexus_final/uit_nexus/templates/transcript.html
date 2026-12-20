@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Transcript{% endblock %}
+{% block page_title %}Academic transcript{% endblock %}
+{% block content %}
+<div class="page-heading no-print"><span class="eyebrow">ACADEMIC RECORD</span><h1>Transcript preview</h1><p class="muted">Print-friendly sample course record.</p><button class="button primary" onclick="window.print()">Print / Save as PDF ↗</button></div>
+<section class="panel transcript-paper"><div class="transcript-brand"><div class="brand-mark">U</div><div><h2>UIT Nexus</h2><p>Unofficial academic transcript · Demo only</p></div></div><div class="transcript-title"><h1>Academic Transcript</h1><p>Sample record — not an official university document</p></div><div class="profile-fields"><div><small>Student name</small><strong>{{ current_user.full_name }}</strong></div><div><small>Student number</small><strong>{{ student.student_no }}</strong></div><div><small>Program</small><strong>{{ student.program }}</strong></div><div><small>Semester</small><strong>{{ student.semester }}</strong></div><div><small>CGPA</small><strong>{{ '%.2f'|format(student.cgpa) }} / 4.00</strong></div></div>
+<div class="table-wrap top-gap"><table><thead><tr><th>Course code</th><th>Course title</th><th>Credits</th><th>Status</th></tr></thead><tbody>{% for c in courses %}<tr><td>{{ c.code }}</td><td>{{ c.title }}</td><td>{{ c.credits }}</td><td>{{ c.status|title }}</td></tr>{% endfor %}</tbody></table></div><p class="transcript-disclaimer">This document is generated from local sample data for demonstration and has no official standing.</p></section>
+{% endblock %}
