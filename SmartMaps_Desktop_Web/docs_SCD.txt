@@ -1,0 +1,57 @@
+SMARTMAPS DESKTOP WEB — SCD ARCHITECTURE AND FUNCTIONAL NOTES
+Version: 2.1
+
+PURPOSE
+A desktop-first web mapping and route-planning application inspired by common digital map applications. It uses open map data and free public demonstration services; it is not a Google Maps clone at data or backend level.
+
+TECHNOLOGY
+- React 18 and Vite
+- React Leaflet and Leaflet for map rendering
+- Lucide React for interface icons
+- OpenStreetMap map tiles
+- Nominatim for user-triggered place/address search
+- Overpass API for nearby points of interest
+- OSRM public demo server for driving route geometry, distance and estimated duration
+- Browser Geolocation API and localStorage
+
+FUNCTIONAL FEATURES
+- Pan and zoom map with a Karachi initial view
+- Browser geolocation (permission is requested only after the user clicks My location)
+- Explicit place search with a selectable list of results; no autocomplete
+- Clear search action that removes results, selected destination, route and nearby map results
+- Manual origin and destination text fields; either or both locations can be geocoded for route planning
+- Current-location origin, start/destination swapping, route reset and route-only clearing
+- Driving route line, alternative route selection, distance and estimated duration
+- Nearby POI categories: general places, food, fuel, health, shopping and ATMs
+- Save and remove places; reload a saved place as a destination
+- Recent search history with clear action
+- User-submitted community traffic observations
+- Basic history-based summary of repeated route destinations
+- Online/offline browser status indicator
+
+STATE AND INTERACTION HANDLING
+- Search, nearby-place and route requests use AbortController where supported, so outdated requests do not overwrite newer user actions.
+- Clearing search aborts outstanding map/search requests and resets the associated result state.
+- Route planner state is separate from general search input state.
+- Places are normalized into a common latitude/longitude/label shape before use by the route planner and map.
+- Saved places, recent searches, traffic notes and trip summaries persist in browser localStorage.
+
+PUBLIC SERVICE RESPONSIBILITY
+Nominatim is called only after an explicit user search or route form submission. The app does not send keystroke autocomplete requests and applies a minimum interval between uncached geocoding requests. The developer/operator must continue to follow the official Nominatim usage policy, display OpenStreetMap attribution, cache where appropriate and switch providers if required by the service operator.
+Official policy: https://operations.osmfoundation.org/policies/nominatim/
+
+OSRM LIMITATIONS
+The OSRM public demo server is best-effort, has usage restrictions and is not an SLA-backed production service. Route duration is a road-network estimate, not a live-traffic ETA. Heavy or commercial use requires a suitable hosted or self-managed routing service.
+Demo server notes: https://github-wiki-see.page/m/Project-OSRM/osrm-backend/wiki/Demo-server
+
+KNOWN LIMITATIONS
+- Public services can be rate-limited, slow or unavailable.
+- No verified live traffic, congestion prediction or incident feed.
+- No voice turn-by-turn navigation.
+- No user accounts, backend database, cloud sync or cross-device persistence.
+- No offline map tiles or offline routing.
+- No satellite or 3D map view.
+- Browser location depends on permission and device/browser support.
+
+PRIVACY
+The app requests GPS only after a user action. Saved items and activity history are stored locally in the browser. Search queries and route geocoding are sent to the selected public map service endpoints; do not submit confidential or sensitive addresses.
